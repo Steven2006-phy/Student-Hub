@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173b67">
+  <meta name="description" content="Student Hub — your academic world, connected.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>Student Hub</title>
+  <style>
+    :root{--navy:#173b67;--blue:#2866a5;--bg:#f5f7fb;--muted:#68778a;--line:#e5ebf3}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:#172b43;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+    header{padding:20px 18px 14px;display:flex;align-items:center;gap:12px;position:sticky;top:0;background:#f5f7fbf2;backdrop-filter:blur(12px);z-index:5}
+    .logo{width:46px;height:46px;border-radius:15px;background:var(--navy);display:grid;place-items:center;color:white;font-size:24px}
+    .brand{font-weight:900;letter-spacing:1.1px;color:var(--navy)}.tag{font-size:11px;color:var(--muted);margin-top:3px}
+    .wrap{padding:8px 18px 100px;max-width:720px;margin:auto}
+    .hero{padding:23px;border-radius:23px;color:white;background:linear-gradient(135deg,#173b67,#2866a5);box-shadow:0 12px 28px #173b6726}
+    .eyebrow{font-size:10px;letter-spacing:1.5px;color:#d5e5f8;font-weight:800}.hero h1{font-size:26px;line-height:1.15;margin:12px 0 8px}.hero p{font-size:13px;line-height:1.5;color:#dce8f5;margin:0}
+    .section{margin:25px 0 11px}.section h2{font-size:17px;margin:0 0 4px}.section p{font-size:12px;color:var(--muted);margin:0}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .tile,.rowtile{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;text-decoration:none;color:inherit;display:block}
+    .tile .ico{width:40px;height:40px;border-radius:13px;background:#eaf1fa;display:grid;place-items:center;font-size:21px;margin-bottom:12px}
+    .tile strong{display:block;font-size:14px}.tile small{display:block;color:var(--muted);font-size:11px;line-height:1.4;margin-top:5px}.open{font-size:10px;color:var(--blue);font-weight:900;letter-spacing:1px;margin-top:13px}
+    .rowtile{display:flex;align-items:center;gap:12px;margin-bottom:9px;padding:13px}.rowtile .ico{font-size:21px}.rowtile strong{font-size:13px}.rowtile small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+    .notice{font-size:10px;color:#7a8797;text-align:center;line-height:1.5;margin:18px 8px}
+    nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:10;backdrop-filter:blur(12px)}
+    nav button{border:0;background:none;color:#7c8998;font-size:10px;display:grid;gap:3px;justify-items:center;padding:5px 12px}nav button span{font-size:20px}nav button.active{color:var(--blue);font-weight:800}
+    .page{display:none}.page.active{display:block}.back{border:0;background:none;color:var(--blue);font-weight:700;padding:10px 0}
+    .room{background:white;border:1px solid var(--line);border-radius:15px;padding:14px;margin:9px 0;display:flex;gap:12px;align-items:center;width:100%;text-align:left;color:inherit}
+    .room .circle{width:40px;height:40px;border-radius:50%;background:#eaf1fa;display:grid;place-items:center}.room strong{font-size:13px}.room small{display:block;color:var(--muted);font-size:11px;margin-top:4px}
+    .chatbox{background:white;border:1px solid var(--line);border-radius:17px;padding:16px;margin-top:14px;min-height:190px}
+    .inputrow{display:flex;gap:8px;margin-top:12px}.inputrow input{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit}.inputrow button,.primary{background:var(--blue);color:white;border:0;border-radius:12px;padding:12px 15px;font-weight:700}
+    .bubble{background:#eaf1fa;padding:11px 13px;border-radius:14px;margin:8px 0;max-width:90%;font-size:13px}
+    .muted{color:var(--muted);font-size:12px;line-height:1.5}
+    @media(min-width:600px){.wrap{padding-top:18px}.hero h1{font-size:32px}}
+  </style>
+</head>
+<body>
+<header><div class="logo">✦</div><div><div class="brand">STUDENT HUB</div><div class="tag">Your academic world, connected.</div></div></header>
+<main class="wrap">
+  <section id="home" class="page active">
+    <div class="hero"><div class="eyebrow">INDEPENDENT STUDENT PLATFORM</div><h1>Everything you need for your student life.</h1><p>Access learning platforms, connect with fellow students and get ready to learn smarter.</p></div>
+    <div class="section"><h2>Academic platforms</h2><p>Your university tools in one place</p></div>
+    <div class="grid">
+      <a class="tile" href="https://saris.luanar.ac.mw/?next=/studentsportal/financials/" target="_blank" rel="noopener"><div class="ico">🎓</div><strong>SARIS Portal</strong><small>Academic and student services</small><div class="open">OPEN ↗</div></a>
+      <a class="tile" href="https://elearn.luanar.ac.mw/" target="_blank" rel="noopener"><div class="ico">📚</div><strong>Moodle</strong><small>Courses and learning materials</small><div class="open">OPEN ↗</div></a>
+    </div>
+    <div class="section"><h2>Your student community</h2><p>Learn and grow together</p></div>
+    <button class="rowtile" style="width:100%;text-align:left" onclick="showPage('community')"><span class="ico">💬</span><span><strong>Programme chat rooms</strong><small>Connect across both campuses</small></span>　›</button>
+    <button class="rowtile" style="width:100%;text-align:left" onclick="showPage('ai')"><span class="ico">✨</span><span><strong>AI academic assistant</strong><small>Study smarter with AI support</small></span>　›</button>
+    <div class="notice">Independent student project. Not an official LUANAR application. Portal links open in your browser in this first prototype.</div>
+  </section>
+  <section id="community" class="page">
+    <h2>Student Community</h2><p class="muted">Discussion spaces for students across Bunda and City campuses.</p>
+    <div id="rooms"></div>
+    <p class="notice">Preview only. Live messaging, student verification and moderation require the secure backend.</p>
+  </section>
+  <section id="room" class="page">
+    <button class="back" onclick="showPage('community')">← All rooms</button><h2 id="roomTitle">Discussion room</h2>
+    <div class="chatbox"><p class="muted">Your discussion space starts here. Live chat will be enabled after student accounts and realtime messaging are connected.</p></div>
+  </section>
+  <section id="ai" class="page">
+    <h2>AI Academic Assistant</h2><p class="muted">Your study companion for understanding topics, summarizing notes and exam preparation.</p>
+    <div class="chatbox" id="aiChat"><p class="muted">Ask a question to preview the interface. The AI model is not connected yet.</p></div>
+    <div class="inputrow"><input id="aiInput" placeholder="Ask an academic question…"><button onclick="sendDemo()">Send</button></div>
+    <p class="notice">This prototype does not send your question to an AI service. A secure server-side AI connection is required.</p>
+  </section>
+  <section id="profile" class="page">
+    <h2>My Profile</h2><div class="rowtile"><span class="ico">👤</span><span><strong>Student profile</strong><small>Account registration will be added next.</small></span></div>
+    <div class="rowtile"><span class="ico">🏫</span><span><strong>Campus coverage</strong><small>Bunda and City campuses</small></span></div>
+    <div class="rowtile"><span class="ico">🛡️</span><span><strong>Student verification</strong><small>Not yet enabled</small></span></div>
+    <p class="notice">Student Hub is an independent project and is not officially affiliated with LUANAR.</p>
+  </section>
+</main>
+<nav>
+  <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
+  <button data-page="community" onclick="showPage('community')"><span>▤</span>Community</button>
+  <button data-page="ai" onclick="showPage('ai')"><span>✧</span>AI Assistant</button>
+  <button data-page="profile" onclick="showPage('profile')"><span>◎</span>Profile</button>
+</nav>
+<script>
+const roomNames=['General LUANAR Community','Veterinary Medicine','Agriculture','Animal Science','Agribusiness Management','Environmental Science','Food Science'];
+const rooms=document.getElementById('rooms');
+roomNames.forEach((name,i)=>{const b=document.createElement('button');b.className='room';b.innerHTML=`<span class="circle">${['👥','🐾','🌱','🐄','📈','🌍','🧪'][i]}</span><span><strong>${name}</strong><small>${i===0?'All programmes · Both campuses':'Programme discussion space · Preview'}</small></span><span style="margin-left:auto">›</span>`;b.onclick=()=>{document.getElementById('roomTitle').textContent=name;showPage('room')};rooms.appendChild(b)});
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
+function sendDemo(){const input=document.getElementById('aiInput');const v=input.value.trim();if(!v)return;const chat=document.getElementById('aiChat');const p=document.createElement('div');p.className='bubble';p.textContent=v;chat.appendChild(p);const note=document.createElement('p');note.className='muted';note.textContent='AI is not connected yet. Your message has not been sent to an AI model.';chat.appendChild(note);input.value=''}
+if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body></html>
