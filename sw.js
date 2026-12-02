@@ -1,7 +1,8 @@
-const CACHE_NAME = 'student-hub-v2';
+const CACHE_NAME = 'student-hub-v5';
 const APP_SHELL = [
   './',
   './index.html',
+  './app.js',
   './manifest.webmanifest',
   './icon.svg'
 ];
@@ -9,7 +10,13 @@ const APP_SHELL = [
 self.addEventListener('install', (event) => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME).then((cache) =>
+      Promise.all(
+        APP_SHELL.map((url) =>
+          cache.add(url).catch((err) => null)
+        )
+      )
+    )
   );
 });
 
@@ -30,11 +37,8 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-
-  // Let external requests (AI APIs, SARIS Portal, Moodle) go straight to network
   if (url.origin !== self.location.origin) return;
 
-  // HTML navigations: Network-first so updates appear immediately, offline fallback to cached app
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
@@ -45,12 +49,15 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch((err) =>
+          caches.match('./index.html').then((cached) =>
+            cached || caches.match('./') || new Response('Offline', { status: 503 })
+          )
+        )
     );
     return;
   }
 
-  // Same-origin static assets: Serve cached instantly and refresh in the background
   event.respondWith(
     caches.match(request).then((cached) => {
       const networkFetch = fetch(request)
@@ -61,7 +68,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => cached);
+        .catch((err) => cached || new Response('', { status: 504 }));
 
       return cached || networkFetch;
     })
