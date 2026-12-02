@@ -1,17 +1,12 @@
 {
-  "id": "./",
   "name": "Student Hub",
   "short_name": "Student Hub",
   "description": "Your academic world, connected.",
-  "lang": "en",
-  "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["standalone", "minimal-ui"],
   "background_color": "#f5f7fb",
   "theme_color": "#173b67",
-  "categories": ["education", "productivity"],
   "icons": [
     {
       "src": "icon.svg",
