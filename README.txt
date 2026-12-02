@@ -1,27 +1,35 @@
-STUDENT HUB — PHONE-FIRST PWA STARTER
+STUDENT HUB — PHONE-FIRST PWA
 
-This is an early web-app prototype configured with:
-SARIS: https://saris.luanar.ac.mw/?next=/studentsportal/financials/
-Moodle: https://elearn.luanar.ac.mw/
-Initial coverage: Bunda and City campuses
+An independent mobile-first Progressive Web App (PWA) for LUANAR students
+(Bunda and City campuses).
 
-Included:
-- Responsive mobile dashboard
-- SARIS and Moodle links
-- Programme community room directory
-- AI assistant interface preview
-- PWA manifest, service worker and app icon
+Configured Academic Platforms:
+- SARIS Portal: https://share.google/muV8BzXHmkTFmuYTq
+- Moodle: https://elearn.luanar.ac.mw/
 
-IMPORTANT:
-- Portal links open in a new browser tab in this prototype.
-- Chat is not live and has no student accounts.
-- AI is not connected to a model.
-- No student credentials are collected.
-- This is an independent project, not an official LUANAR app.
+Included Features:
+- Email & password account login/sign-up stored locally on the user's device
+- Personal student profile with automatic academic year progression each August
+- Two-community membership (programme-specific room + General LUANAR Community)
+- On-device live community chat with multi-tab realtime sync
+- In-app portal & Moodle viewer with external browser fallback
+- Free built-in AI Academic Assistant (no separate AI sign-in required)
+- Offline-ready PWA manifest, updated service worker (sw.js), and app icon
 
-HOSTING:
-Upload the contents of this folder to a static host that provides HTTPS.
-After deployment, open the HTTPS site in Chrome on Android, use the browser menu,
-and choose Install app or Add to Home screen if offered.
+DATA & PRIVACY:
+- Accounts, profiles, AI history, and community messages are stored locally
+  on the user's device using localStorage (no shared backend server yet).
+- Logging out ends the active session while keeping the user's saved data
+  on the device until they log back in.
+- This is an independent student project, not an official LUANAR application.
 
-For Android packaging, PWABuilder requires a public HTTPS PWA.
+HOSTING & INSTALL:
+1. Upload index.html, sw.js, manifest.webmanifest, and icon.svg to a static
+   HTTPS host (GitHub Pages, Netlify, Vercel, Cloudflare Pages, etc.).
+2. Open the HTTPS URL in Chrome (Android) or Safari (iOS) and choose
+   "Install app" or "Add to Home screen".
+
+PWABUILDER / ANDROID PACKAGING NOTE:
+- PWABuilder requires a public HTTPS PWA.
+- If packaging for Google Play via PWABuilder, consider also exporting 192x192
+  and 512x512 PNG versions of icon.svg and adding them to manifest.webmanifest.
