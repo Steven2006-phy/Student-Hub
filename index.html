@@ -66,12 +66,50 @@
     <div class="inputrow"><input id="aiInput" placeholder="Ask an academic question…"><button onclick="sendDemo()">Send</button></div>
     <p class="notice">This prototype does not send your question to an AI service. A secure server-side AI connection is required.</p>
   </section>
-  <section id="profile" class="page">
-    <h2>My Profile</h2><div class="rowtile"><span class="ico">👤</span><span><strong>Student profile</strong><small>Account registration will be added next.</small></span></div>
-    <div class="rowtile"><span class="ico">🏫</span><span><strong>Campus coverage</strong><small>Bunda and City campuses</small></span></div>
-    <div class="rowtile"><span class="ico">🛡️</span><span><strong>Student verification</strong><small>Not yet enabled</small></span></div>
-    <p class="notice">Student Hub is an independent project and is not officially affiliated with LUANAR.</p>
-  </section>
+  
+<section id="profile" class="page">
+  <h2>My Student Profile</h2>
+  <p class="notice">Create your personal Student Hub profile. Your details are saved locally on this device.</p>
+
+  <form id="profileForm">
+    <label for="studentName">Full name</label>
+    <input id="studentName" type="text" placeholder="Enter your full name" required>
+
+    <label for="studentId">Student ID</label>
+    <input id="studentId" type="text" placeholder="Enter your student ID">
+
+    <label for="studentProgram">Programme</label>
+    <input id="studentProgram" type="text" placeholder="e.g. Bachelor of Veterinary Medicine">
+
+    <label for="studentYear">Year of study</label>
+    <select id="studentYear">
+      <option value="">Select year</option>
+      <option>Year 1</option>
+      <option>Year 2</option>
+      <option>Year 3</option>
+      <option>Year 4</option>
+      <option>Year 5</option>
+      <option>Year 6</option>
+    </select>
+
+    <label for="studentCampus">Campus</label>
+    <select id="studentCampus">
+      <option value="">Select campus</option>
+      <option>Bunda Campus</option>
+      <option>City Campus</option>
+    </select>
+
+    <button type="submit">Save My Profile</button>
+  </form>
+
+  <p id="profileMessage" class="notice" aria-live="polite"></p>
+
+  <button type="button" id="editProfile">Edit Profile</button>
+  <button type="button" id="clearProfile">Clear Profile</button>
+
+  <p class="notice">Your profile is stored on this device only. It is not an official LUANAR student verification.</p>
+</section>
+
 </main>
 <nav>
   <button class="active" data-page="home" onclick="showPage('home')"><span>⌂</span>Home</button>
@@ -86,5 +124,65 @@ roomNames.forEach((name,i)=>{const b=document.createElement('button');b.classNam
 function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo(0,0)}
 function sendDemo(){const input=document.getElementById('aiInput');const v=input.value.trim();if(!v)return;const chat=document.getElementById('aiChat');const p=document.createElement('div');p.className='bubble';p.textContent=v;chat.appendChild(p);const note=document.createElement('p');note.className='muted';note.textContent='AI is not connected yet. Your message has not been sent to an AI model.';chat.appendChild(note);input.value=''}
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(()=>{});
+
+// STUDENT PROFILE: Local device storage
+const profileForm = document.getElementById("profileForm");
+const profileMessage = document.getElementById("profileMessage");
+const profileFields = [
+  "studentName",
+  "studentId",
+  "studentProgram",
+  "studentYear",
+  "studentCampus"
+];
+
+function loadStudentProfile() {
+  const savedProfile = localStorage.getItem("studentHubProfile");
+
+  if (!savedProfile) return;
+
+  try {
+    const profile = JSON.parse(savedProfile);
+
+    profileFields.forEach(id => {
+      const field = document.getElementById(id);
+      if (field) field.value = profile[id] || "";
+    });
+
+    profileMessage.textContent = "Your saved profile has been loaded.";
+  } catch (error) {
+    profileMessage.textContent = "Could not load your saved profile.";
+  }
+}
+
+profileForm.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const profile = {};
+
+  profileFields.forEach(id => {
+    profile[id] = document.getElementById(id).value.trim();
+  });
+
+  localStorage.setItem("studentHubProfile", JSON.stringify(profile));
+
+  profileMessage.textContent = "Your profile has been saved successfully!";
+});
+
+document.getElementById("editProfile").addEventListener("click", function() {
+  document.getElementById("studentName").focus();
+  profileMessage.textContent = "You can now edit your profile and save your changes.";
+});
+
+document.getElementById("clearProfile").addEventListener("click", function() {
+  if (confirm("Are you sure you want to clear your student profile?")) {
+    localStorage.removeItem("studentHubProfile");
+    profileForm.reset();
+    profileMessage.textContent = "Your profile has been cleared.";
+  }
+});
+
+loadStudentProfile();
+  
 </script>
 </body></html>
